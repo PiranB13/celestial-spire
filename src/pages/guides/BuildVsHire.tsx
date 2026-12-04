@@ -1,10 +1,11 @@
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Check, X, Clock, Wallet, Sparkles, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Check, X, Clock, Wallet, BadgeCheck, ShieldCheck } from 'lucide-react';
+import { site } from '@/config/site';
 
 const PUBLISHED_AT = '2026-06-05';
-const URL = 'https://aiwebsolution.lovable.app/guides/build-vs-hire';
+const URL = `${site.url}/guides/build-vs-hire`;
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -14,8 +15,8 @@ const articleSchema = {
     'A practical comparison of DIY website builders and hiring a professional web design agency, focused on time to market, total cost, and long-term quality.',
   datePublished: PUBLISHED_AT,
   dateModified: PUBLISHED_AT,
-  author: { '@type': 'Organization', name: 'Web Solutions' },
-  publisher: { '@type': 'Organization', name: 'Web Solutions' },
+  author: { '@type': 'Organization', name: site.name },
+  publisher: { '@type': 'Organization', name: site.name },
   mainEntityOfPage: URL,
 };
 
@@ -23,9 +24,8 @@ const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://aiwebsolution.lovable.app/' },
-    { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://aiwebsolution.lovable.app/guides' },
-    { '@type': 'ListItem', position: 3, name: 'DIY vs. Hire', item: URL },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'DIY vs. Hire', item: URL },
   ],
 };
 
@@ -50,7 +50,7 @@ export default function BuildVsHire() {
         <title>How to Build a Website: DIY vs. Hire a Pro (2026 Guide)</title>
         <meta
           name="description"
-          content="Should you build your own website or hire a professional agency? A clear comparison of time, cost, and quality — and how a modern agency ships expert sites in around 11 days."
+          content="Should you build your own website or hire a professional agency? A clear comparison of time, cost, and quality — and why most small businesses come out ahead hiring a pro."
         />
         <link rel="canonical" href={URL} />
         <meta property="og:title" content="How to Build a Website: DIY vs. Hire a Pro" />
@@ -75,7 +75,7 @@ export default function BuildVsHire() {
         </Link>
 
         <Section>
-          <span className="font-mono-tech text-xs text-primary tracking-widest uppercase">// Guide</span>
+          <span className="eyebrow">Guide</span>
           <h1 className="text-3xl lg:text-5xl font-bold mt-4 mb-5 leading-tight">
             How to Build a Website:{' '}
             <span className="text-gradient">DIY vs. Hiring a Professional Agency</span>
@@ -96,7 +96,7 @@ export default function BuildVsHire() {
               is almost always cheaper once you count your own time — and the gap has shrunk
               dramatically. Experienced web design teams deliver custom websites in
               roughly the same window a DIY build takes a non-designer, with results that actually
-              look the part. Our own average lead time is around <strong className="text-foreground">11 days</strong>.
+              look the part. Most of our sites go live in <strong className="text-foreground">1 to 3 weeks</strong>.
             </p>
           </div>
         </Section>
@@ -116,12 +116,12 @@ export default function BuildVsHire() {
                 <Row good={true}>Low upfront cost</Row>
               </ul>
             </div>
-            <div className="glass rounded-2xl border border-primary/40 p-6 glow-static">
+            <div className="rounded-2xl bg-ink text-primary-foreground p-6 [&_li]:text-primary-foreground/80 [&_h3]:text-primary-foreground [&_svg]:text-accent">
               <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-primary" /> Professional agency
+                <BadgeCheck className="w-4 h-4 text-primary" /> Hiring a professional
               </h3>
               <ul className="space-y-3 text-sm text-muted-foreground">
-                <Row good={true}>Around 11 days from kickoff to launch on a typical build</Row>
+                <Row good={true}>Usually 1–3 weeks from kickoff to launch</Row>
                 <Row good={true}>Custom design tuned to your brand and audience</Row>
                 <Row good={true}>Project quote agreed in writing — no surprise invoices</Row>
                 <Row good={true}>Professionally designed and tested before launch, plus post-launch support</Row>
@@ -150,7 +150,7 @@ export default function BuildVsHire() {
             </p>
             <p>
               A professional agency manages the design and development so you can focus on your business.
-              We launch most builds in about <strong className="text-foreground">11 days</strong>,
+              We launch most builds in <strong className="text-foreground">1 to 3 weeks</strong>,
               and you spend a handful of hours on it — kickoff, a feedback round, sign-off. Your
               time goes back into the business.
             </p>
@@ -181,15 +181,15 @@ export default function BuildVsHire() {
         <Section className="mt-16">
           <div className="glass rounded-2xl border border-primary/40 p-8 text-center glow-static">
             <h2 className="text-2xl lg:text-3xl font-bold mb-3">
-              Ready for an expert site in around 11 days?
+              Ready for a website you’re proud of?
             </h2>
             <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-              Clear starting prices, professionally designed and tested before launch, no surprise
-              invoices at the end.
+              Fixed prices from £395, agreed in writing before we start. Designed, built and tested
+              by the person you talk to.
             </p>
             <a
               href="/#contact"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-all"
+              className="btn-primary"
             >
               Start your project
             </a>

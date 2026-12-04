@@ -10,7 +10,7 @@ const corsHeaders = {
 };
 
 const RECIPIENT = "piranbeumkes13@gmail.com";
-const SITE_NAME = "aiwebsolution";
+const SITE_NAME = "Piran's Web Co";
 const SENDER_DOMAIN = "notify.contact.aiwebsolution.co.uk";
 const FROM_DOMAIN = "contact.aiwebsolution.co.uk";
 

@@ -2,6 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { ArrowLeft } from "lucide-react";
+import { site } from "@/config/site";
 
 const NotFound = () => {
   const location = useLocation();
@@ -13,12 +14,12 @@ const NotFound = () => {
   return (
     <div className="relative flex min-h-dvh items-center justify-center bg-background text-foreground overflow-hidden">
       <Helmet>
-        <title>Page not found — Web Solutions</title>
+        <title>{`Page not found — ${site.name}`}</title>
         <meta name="robots" content="noindex" />
       </Helmet>
       <div className="absolute inset-0 bg-grid opacity-30" aria-hidden="true" />
       <main className="relative z-10 text-center px-4">
-        <p className="font-mono-tech text-xs text-primary tracking-widest uppercase mb-4">Error 404</p>
+        <p className="eyebrow mb-4">Error 404</p>
         <h1 className="text-5xl lg:text-7xl font-extrabold mb-4">
           Page <span className="text-gradient">not found</span>
         </h1>
@@ -27,7 +28,7 @@ const NotFound = () => {
         </p>
         <Link
           to="/"
-          className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors glow-static"
+          className="btn-primary"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           Back to home

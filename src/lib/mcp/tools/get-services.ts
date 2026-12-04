@@ -1,46 +1,33 @@
 import { defineTool } from "@lovable.dev/mcp-js";
-import { z } from "zod";
 
 const services = [
   {
-    title: "Website Design & Creation",
+    title: "New websites",
+    from: "£395",
     description:
-      "Start-to-finish custom website design. Market and brand research, a few design directions, then built out as a real working site with a hands-on pass before launch.",
-    features: [
-      "Custom design, not a template",
-      "SEO and meta set up properly",
-      "Works on phones, tablets, and desktop",
-      "CMS so you can edit without us",
-    ],
+      "Custom-designed websites planned around the business, built to load fast and rank on Google, and easy for the owner to update.",
+    features: ["Custom design, never a template", "Edit it yourself afterwards", "Google-ready from day one", "Working contact forms"],
   },
   {
-    title: "Redesign & SEO Optimisation",
+    title: "Website redesigns",
+    from: "£395",
     description:
-      "Audit and fix slow, dated, or under-performing sites. Speed, layout, and accessibility improvements aimed at the things that cost traffic and conversions.",
-    features: [
-      "Core Web Vitals and page speed",
-      "UX clean-up where it matters",
-      "WCAG accessibility pass",
-      "Analytics and event tracking",
-    ],
+      "Rebuilds of dated, slow or under-performing sites, with content migrated and redirects set up so existing Google rankings are kept.",
+    features: ["Free review of the current site", "Content moved over", "Redirects to protect rankings", "Faster, clearer, more enquiries"],
   },
   {
-    title: "E-commerce, Portals & Web Apps",
+    title: "Custom software",
+    from: "£1,495",
     description:
-      "Client portals, booking systems, retail storefronts, and internal dashboards. Built as full apps, not glued-together plugins, with full ownership handed over.",
-    features: [
-      "Full apps, not glued-together plugins",
-      "Logins, roles, and user areas",
-      "Stripe, calendars, CRM integrations",
-      "Cloud hosting set up for you",
-    ],
+      "Booking systems, online shops, client portals, directories, review platforms, dashboards and internal tools built around how the business works.",
+    features: ["Logins, roles and secure data", "Card payments and bookings", "Integrations with existing tools", "No per-user platform fees"],
   },
 ];
 
 export default defineTool({
   name: "get_services",
   title: "Get services",
-  description: "List the web design, SEO, and web application services offered by Web Solutions.",
+  description: "List the website, redesign and custom software services offered by Piran's Web Co.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => ({

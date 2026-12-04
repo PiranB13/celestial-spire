@@ -1,13 +1,15 @@
-# Web Solutions
+# Piran's Web Co.
 
-> Web design and development agency that delivers expert-grade websites for businesses with custom design, clear starting prices, and an average lead time of 11 days.
+> UK studio that designs new websites, redesigns existing ones and builds custom software (booking systems, online shops, client portals, directories, dashboards) for small businesses. Fixed prices agreed in writing; most sites live in 1–3 weeks.
 
-Web Solutions designs, builds, and tunes websites for businesses that want to grow. Every website is professionally designed, developed, and tested before launch. Packages range from a single-page Basic site to multi-page Pro builds, Expert builds with 3D / portals / e-commerce, and a Full Brand identity tier.
+Packages: Starter one-page website £395; Business website up to 6 pages £795; Shop & Booking £1,495; Custom Software from £2,500. Optional monthly care plans from £29 (hosting, backups, security updates, monitoring). Redesigns are priced the same as new builds. 50% deposit to book, 50% at launch.
+
+Recent work includes Parent Rated Provision (UK review and directory platform for education and SEND support), Growing Futures Cornwall, Sensory Cove, RugbyConnect and Serenity Hypnotherapy.
 
 ## Pages
 
-- [Home](/): Services, process, portfolio, pricing, FAQ, and contact.
+- [Home](/): Services, portfolio, process, pricing, FAQ and contact form.
 
 ## Guides
 
-- [DIY vs. Hire a Pro](/guides/build-vs-hire): How to build a website — comparing DIY builders against a professional agency on time, cost, and quality.
+- [DIY vs. Hire a Pro](/guides/build-vs-hire): Comparing DIY website builders with hiring a professional on time, cost and quality.

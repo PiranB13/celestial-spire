@@ -1,16 +1,16 @@
 import { defineTool } from "@lovable.dev/mcp-js";
 
 const steps = [
-  { step: 1, name: "Discovery", description: "Understand your business, goals, and audience." },
-  { step: 2, name: "Design", description: "Draft directions and refine the visual system with you." },
-  { step: 3, name: "Build", description: "Implement the site with clean code, SEO, and accessibility." },
-  { step: 4, name: "Launch & Support", description: "Ship the site and support you after go-live." },
+  { step: 1, name: "Free 15-minute call", description: "Talk through the business and what is needed; get honest advice." },
+  { step: 2, name: "Fixed quote & plan", description: "Written scope, fixed price and launch date within one working day. 50% deposit books the slot." },
+  { step: 3, name: "Design & build", description: "Design shared early for feedback, then built with regular previews. Usually 1–3 weeks." },
+  { step: 4, name: "Launch & look after", description: "Tested on real devices, launched, connected to Google, with support included after launch." },
 ];
 
 export default defineTool({
   name: "get_process",
   title: "Get delivery process",
-  description: "Return the 4-step delivery process Web Solutions uses for every project.",
+  description: "Return the 4-step process Piran's Web Co. uses for every project.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => ({

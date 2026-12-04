@@ -5,10 +5,10 @@ import getProcess from "./tools/get-process";
 import submitContactEnquiry from "./tools/submit-contact-enquiry";
 
 export default defineMcp({
-  name: "ai-web-solution-mcp",
-  title: "Web Solutions",
-  version: "0.1.0",
+  name: "pirans-web-co-mcp",
+  title: "Piran's Web Co.",
+  version: "0.2.0",
   instructions:
-    "Public MCP server for Web Solutions (aiwebsolution.co.uk). Use `get_services`, `get_pricing`, and `get_process` to describe what the web design studio offers, and `submit_contact_enquiry` to send a project enquiry that the team will respond to within 24 hours.",
+    "Public MCP server for Piran's Web Co., a UK studio that designs new websites, redesigns existing ones and builds custom software for small businesses. Use `get_services`, `get_pricing`, and `get_process` to describe what the studio offers, and `submit_contact_enquiry` to send a project enquiry, which gets a reply within one working day.",
   tools: [getServices, getPricing, getProcess, submitContactEnquiry],
 });

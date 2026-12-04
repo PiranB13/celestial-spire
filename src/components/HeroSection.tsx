@@ -1,79 +1,106 @@
-import { ArrowRight, Clock, PoundSterling, MessageSquare, LifeBuoy } from 'lucide-react';
-import websitePreview from '@/assets/portfolio-growingfutures.webp';
+import { ArrowRight, Check } from 'lucide-react';
+import prpImg from '@/assets/portfolio-parentratedprovision.webp';
+import gfcImg from '@/assets/portfolio-growingfutures.webp';
+import scImg from '@/assets/portfolio-sensorycove.webp';
+import { site } from '@/config/site';
 
-const stats = [
-  { icon: Clock, value: '11 days', label: 'Average build time' },
-  { icon: PoundSterling, value: 'From £300', label: 'Fixed-price quotes' },
-  { icon: MessageSquare, value: '24 hours', label: 'To get your quote' },
-  { icon: LifeBuoy, value: 'Up to 6 months', label: 'Post-launch support' },
-];
+const promises = ['Fixed price, agreed up front', 'Most sites live in 1–3 weeks', 'You own everything we build'];
+
+function BrowserFrame({ src, alt, label, className = '', priority = false }: { src: string; alt: string; label: string; className?: string; priority?: boolean }) {
+  return (
+    <figure className={`browser ${className}`}>
+      <div className="browser-bar">
+        <span /><span /><span />
+        <p className="ml-2 truncate text-[10px] sm:text-[11px] text-muted-foreground">{label}</p>
+      </div>
+      <img
+        src={src}
+        alt={alt}
+        width={1440}
+        height={900}
+        className="block w-full aspect-[16/10] object-cover object-top"
+        {...(priority
+          ? // React 18 only passes the lowercase attribute through to the DOM
+            ({ fetchpriority: 'high' } as Record<string, string>)
+          : { loading: 'lazy' as const, decoding: 'async' as const })}
+      />
+    </figure>
+  );
+}
 
 export default function HeroSection() {
   return (
-    <section id="hero" aria-label="Introduction" className="relative">
-      <div className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid opacity-40" aria-hidden="true" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-12 lg:pt-28 lg:pb-12">
-          <div className="flex flex-col items-center gap-8">
-            {/* Copy — CSS animation so prerendered HTML paints before JS loads */}
-            <div className="text-center animate-fade-up">
-              <p className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs font-mono-tech text-primary mb-6">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" aria-hidden="true" />
-                Accepting new projects — limited spots this month
-              </p>
+    <section id="hero" aria-labelledby="hero-heading" className="relative overflow-hidden">
+      <div className="absolute inset-0 bg-grid opacity-70 pointer-events-none" aria-hidden="true" />
+      <div className="relative container-site pt-36 pb-16 sm:pt-40 lg:pt-44 lg:pb-24">
+        <div className="grid lg:grid-cols-[1.05fr_1fr] gap-14 lg:gap-12 items-center">
+          {/* Copy — CSS animation so the prerendered HTML paints before JS loads */}
+          <div className="animate-fade-up">
+            <p className="eyebrow mb-6">{site.tagline}</p>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] mb-6">
-                Expert web design &amp; development,
-                <br className="hidden sm:block" />{' '}
-                <span className="text-gradient">delivered in days</span>
-              </h1>
+            <h1 id="hero-heading" className="text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem] font-semibold">
+              New websites, redesigns <span className="text-serif-accent text-accent">&amp;</span> custom software —{' '}
+              <span className="text-serif-accent">built properly.</span>
+            </h1>
 
-              <p className="text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto mb-9 leading-relaxed">
-                We build custom websites, e-commerce stores, and web apps for small
-                businesses that want to grow. Thoughtful design, dependable development,
-                and personal service — from your first idea to a website you’re proud
-                to share. Clear starting prices, with a quote tailored to your project.
-              </p>
+            <p className="mt-7 text-lg lg:text-xl text-muted-foreground max-w-xl leading-relaxed">
+              We design and build websites that make small businesses look as good as they are —
+              plus the booking systems, online shops and client portals that save you hours every week.
+              One fixed price. One person to talk to, start to finish.
+            </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a
-                  href="#contact"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors duration-300 glow-static group"
-                >
-                  Get your free quote
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+            <div className="mt-9 flex flex-col sm:flex-row gap-3">
+              <a href="#contact" className="btn-primary group !py-4 !px-7 text-[15px]">
+                Get a free quote
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </a>
+              {site.bookingUrl ? (
+                <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost !py-4 !px-7 text-[15px]">
+                  Book a 15-minute call
                 </a>
-                <a
-                  href="#portfolio"
-                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg glass hover:border-primary/40 text-foreground font-semibold transition-colors duration-300"
-                >
+              ) : (
+                <a href="#work" className="btn-ghost !py-4 !px-7 text-[15px]">
                   See our work
                 </a>
-              </div>
+              )}
             </div>
 
-            <a href="#portfolio" className="block w-full max-w-3xl animate-fade-up" aria-label="Explore our website design work">
-              <img src={websitePreview} alt="Growing Futures Cornwall — a custom website designed for an education business" width={1200} height={600} className="w-full h-48 sm:h-56 lg:h-64 object-cover object-top" fetchPriority="high" />
-            </a>
+            <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2.5 text-sm text-foreground/80">
+              {promises.map((p) => (
+                <li key={p} className="inline-flex items-center gap-2">
+                  <Check className="w-4 h-4 text-accent" strokeWidth={2.5} aria-hidden="true" />
+                  {p}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Stats */}
-          <dl
-            className="mt-10 lg:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-px rounded-2xl overflow-hidden border border-border/60 bg-border/60 animate-fade-up"
-            style={{ animationDelay: '0.3s', animationFillMode: 'both' }}
+          {/* Real portfolio work, in normal document flow */}
+          <a
+            href="#work"
+            aria-label="See our recent website and software projects"
+            className="relative block animate-fade-up [animation-delay:150ms] [animation-fill-mode:both] pb-10 sm:pb-14 lg:pb-16"
           >
-            {stats.map((stat) => (
-              <div key={stat.label} className="bg-card/70 backdrop-blur-sm px-6 py-5 text-center lg:text-left flex flex-col-reverse gap-1.5">
-                <dt className="text-xs text-muted-foreground uppercase tracking-wider flex items-center justify-center gap-1.5">
-                  <stat.icon className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
-                  {stat.label}
-                </dt>
-                <dd className="font-mono-tech text-xl lg:text-2xl font-bold text-foreground">
-                  {stat.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+            <BrowserFrame
+              src={prpImg}
+              alt="Parent Rated Provision — a review and directory platform for UK families"
+              label="parentratedprovision.com"
+              className="relative z-20 w-[88%] sm:w-[82%] ml-auto"
+              priority
+            />
+            <BrowserFrame
+              src={gfcImg}
+              alt="Growing Futures Cornwall — website for an alternative provision provider"
+              label="growingfuturescornwall.com"
+              className="absolute z-10 left-0 bottom-0 w-[58%] sm:w-[52%] -rotate-[2.5deg]"
+            />
+            <BrowserFrame
+              src={scImg}
+              alt="Sensory Cove — booking website for a sensory space in Cornwall"
+              label="sensorycove.co.uk"
+              className="absolute z-30 right-[4%] -bottom-2 w-[40%] sm:w-[36%] rotate-[2deg] hidden sm:block"
+            />
+          </a>
         </div>
       </div>
     </section>

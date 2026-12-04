@@ -1,113 +1,152 @@
-import { motion } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
-import { StaggerContainer, itemVariants } from './ScrollReveal';
+import { ArrowUpRight } from 'lucide-react';
+import { StaggerContainer, RevealItem } from './ScrollReveal';
 import SectionHeading from './SectionHeading';
 
+import prpImg from '@/assets/portfolio-parentratedprovision.webp';
 import rugbyconnectImg from '@/assets/portfolio-rugbyconnect.webp';
 import growingfuturesImg from '@/assets/portfolio-growingfutures.webp';
 import sensorycoveImg from '@/assets/portfolio-sensorycove.webp';
 import serenityImg from '@/assets/portfolio-serenity.webp';
 
-const projects = [
-  {
-    title: 'RugbyConnect',
-    description: 'A recruitment and scouting platform for UK rugby. Players, coaches, and clubs use it to find each other and track who is doing what across the season.',
-    url: 'https://rugbyconnect.org',
-    tags: ['Web Platform', 'Real-time Data', 'Analytics'],
-    image: rugbyconnectImg,
-    alt: 'RugbyConnect rugby recruitment platform homepage',
-  },
+type Project = {
+  title: string;
+  kind: string;
+  description: string;
+  url: string | null;
+  tags: string[];
+  image: string;
+  alt: string;
+};
+
+const featured: Project = {
+  title: 'Parent Rated Provision',
+  kind: 'Custom software · Review platform',
+  description:
+    'A UK-wide directory where families, schools and local authorities find tutors, alternative provision, SEND support and mentoring — rated by parents. Searchable listings, moderated reviews, a three-level provider verification scheme and a provider login area.',
+  url: 'https://www.parentratedprovision.com',
+  tags: ['Directory & search', 'Moderated reviews', 'Provider accounts', 'Verification badges'],
+  image: prpImg,
+  alt: 'Parent Rated Provision homepage with a provider search and the trust centre verification levels',
+};
+
+const projects: Project[] = [
   {
     title: 'Growing Futures Cornwall',
-    description: 'Education services for Cornwall families. A resource library, event booking, and a way to plug into the community without scrolling through Facebook groups.',
+    kind: 'Website',
+    description:
+      'A warm, image-led website for an alternative provision and mentoring provider, with a staff login area and clear routes in for families, schools and local authorities.',
     url: 'https://growingfuturescornwall.com',
-    tags: ['Education', 'Booking System', 'Community'],
+    tags: ['Education', 'Staff portal'],
     image: growingfuturesImg,
-    alt: 'Growing Futures Cornwall education services website',
+    alt: 'Growing Futures Cornwall website hero with Cornish coastline photography',
   },
   {
     title: 'Sensory Cove',
-    description: 'A site for a sensory space that supports people with ASD and SEMH needs. We built it accessibility-first from the start, not added on after.',
+    kind: 'Website & bookings',
+    description:
+      'A calm, accessibility-first site for a purpose-built sensory room supporting children and adults with ASD and SEMH needs — with online booking and memberships.',
     url: 'https://sensorycove.co.uk',
-    tags: ['Accessibility', 'Healthcare', 'Booking'],
+    tags: ['Accessibility', 'Online booking'],
     image: sensorycoveImg,
-    alt: 'Sensory Cove accessible sensory space website',
+    alt: 'Sensory Cove website homepage with booking buttons',
+  },
+  {
+    title: 'RugbyConnect',
+    kind: 'Web platform',
+    description:
+      'A recruitment platform connecting amateur and semi-pro rugby players, coaches and clubs across the UK, with player profiles, club listings and enquiry forms.',
+    url: null,
+    tags: ['Sport', 'User profiles'],
+    image: rugbyconnectImg,
+    alt: 'RugbyConnect platform homepage: connect rugby talent with opportunity',
   },
   {
     title: 'Serenity Hypnotherapy',
-    description: 'A hypnotherapy app with session booking, an audio library, and simple progress tracking. No ads, no algorithm, just the sessions you signed up for.',
+    kind: 'Mobile web app',
+    description:
+      'A wellbeing app with session booking, an audio library and simple progress tracking. No ads, no algorithm — just the sessions clients signed up for.',
     url: null,
-    tags: ['Mobile App', 'Audio Content', 'Wellness'],
+    tags: ['Wellbeing', 'Audio library'],
     image: serenityImg,
-    alt: 'Serenity Hypnotherapy mobile app interface',
+    alt: 'Serenity Hypnotherapy app shown on a phone screen',
   },
 ];
 
+function Tags({ tags }: { tags: string[] }) {
+  return (
+    <ul className="flex flex-wrap gap-2 list-none">
+      {tags.map((t) => (
+        <li key={t} className="px-3 py-1 rounded-full text-xs bg-secondary text-foreground/75">{t}</li>
+      ))}
+    </ul>
+  );
+}
+
+function TitleLink({ project, className }: { project: Project; className: string }) {
+  return (
+    <h3 className={className}>
+      {project.url ? (
+        <a href={project.url} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0 after:z-10 focus-visible:outline-none">
+          {project.title}
+          <span className="sr-only"> (opens the live site in a new tab)</span>
+        </a>
+      ) : (
+        project.title
+      )}
+    </h3>
+  );
+}
+
 export default function PortfolioSection() {
   return (
-    <section id="portfolio" aria-labelledby="portfolio-heading" className="relative py-20 lg:py-28">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,hsl(var(--primary)/0.05),transparent_50%)]" aria-hidden="true" />
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Our work"
-          title={<span id="portfolio-heading">Recent websites <span className="text-gradient">we've built</span></span>}
-          description="Live sites and apps built for real businesses. Click any of them to have a look around."
-        />
+    <section id="work" aria-labelledby="work-heading" className="relative py-24 lg:py-32 bg-card border-y border-border">
+      <div className="container-site">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <SectionHeading
+            eyebrow="Selected work"
+            title={<span id="work-heading">Real projects for <span className="text-serif-accent">real businesses.</span></span>}
+            description="Live websites and software we’ve designed and built. Click through and have a look around."
+            align="left"
+          />
+        </div>
 
-        <StaggerContainer className="grid md:grid-cols-2 gap-6 lg:gap-8" staggerDelay={0.12}>
-          {projects.map((project) => (
-            <motion.article
-              key={project.title}
-              variants={itemVariants}
-              className="group relative glass card-hover rounded-2xl overflow-hidden"
-            >
-              <div className="relative w-full h-52 overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" aria-hidden="true" />
-              </div>
+        {/* Featured */}
+        <RevealItem>
+          <article className="group relative grid lg:grid-cols-[1.35fr_1fr] gap-8 lg:gap-12 items-center rounded-3xl bg-background border border-border p-4 sm:p-6 lg:p-8 card-hover">
+            <div className="browser">
+              <div className="browser-bar"><span /><span /><span /></div>
+              <img src={featured.image} alt={featured.alt} width={1440} height={900} loading="lazy" decoding="async" className="block w-full aspect-[16/10] object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]" />
+            </div>
+            <div className="px-2 pb-4 lg:p-0">
+              <p className="text-sm text-muted-foreground mb-3">{featured.kind}</p>
+              <TitleLink project={featured} className="text-3xl lg:text-4xl font-semibold mb-4" />
+              <p className="text-muted-foreground leading-relaxed mb-6">{featured.description}</p>
+              <Tags tags={featured.tags} />
+              <p className="mt-8 inline-flex items-center gap-1.5 text-sm font-semibold border-b border-foreground/30 pb-0.5 group-hover:border-foreground transition-colors" aria-hidden="true">
+                Visit the live site <ArrowUpRight className="w-4 h-4" />
+              </p>
+            </div>
+          </article>
+        </RevealItem>
 
-              <div className="p-8 pt-4">
-                <div className="flex items-start justify-between mb-3">
-                  <h3 className="text-xl font-semibold text-foreground">
-                    {project.url ? (
-                      <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="after:absolute after:inset-0 after:z-10"
-                      >
-                        {project.title}
-                      </a>
-                    ) : (
-                      project.title
-                    )}
-                  </h3>
-                  {project.url && (
-                    <ExternalLink
-                      className="w-4 h-4 mt-1.5 text-muted-foreground group-hover:text-primary transition-colors shrink-0"
-                      aria-hidden="true"
-                    />
-                  )}
+        <StaggerContainer className="mt-5 grid md:grid-cols-2 gap-5" staggerDelay={0.1}>
+          {projects.map((p) => (
+            <RevealItem key={p.title} className="h-full">
+              <article className="group relative h-full rounded-3xl bg-background border border-border p-4 sm:p-5 card-hover flex flex-col">
+                <div className="overflow-hidden rounded-2xl border border-foreground/10">
+                  <img src={p.image} alt={p.alt} width={1200} height={750} loading="lazy" decoding="async" className="block w-full aspect-[16/10] object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
                 </div>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-5">{project.description}</p>
-                <ul className="flex flex-wrap gap-2 list-none">
-                  {project.tags.map((tag) => (
-                    <li
-                      key={tag}
-                      className="px-3 py-1 rounded-full text-xs font-mono-tech bg-secondary/60 text-muted-foreground border border-border/60"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.article>
+                <div className="px-2 pt-6 pb-2 flex flex-col flex-1">
+                  <div className="flex items-start justify-between gap-4 mb-2">
+                    <TitleLink project={p} className="text-xl font-semibold" />
+                    {p.url && <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-foreground transition-colors shrink-0" aria-hidden="true" />}
+                  </div>
+                  <p className="text-sm text-muted-foreground mb-3">{p.kind}</p>
+                  <p className="text-[15px] text-foreground/75 leading-relaxed mb-5">{p.description}</p>
+                  <div className="mt-auto"><Tags tags={p.tags} /></div>
+                </div>
+              </article>
+            </RevealItem>
           ))}
         </StaggerContainer>
       </div>

@@ -3,46 +3,34 @@
 // supabase function: mcp
 // Bundled from src/lib/mcp/index.ts by @lovable.dev/mcp-js.
 // src/lib/mcp/index.ts
-import { defineMcp } from "npm:@lovable.dev/mcp-js@0.22.0";
+import { defineMcp } from "npm:@lovable.dev/mcp-js@0.22.2";
 
 // src/lib/mcp/tools/get-services.ts
-import { defineTool } from "npm:@lovable.dev/mcp-js@0.22.0";
+import { defineTool } from "npm:@lovable.dev/mcp-js@0.22.2";
 var services = [
   {
-    title: "Website Design & Creation",
-    description: "Start-to-finish custom website design. Market and brand research, a few design directions, then built out as a real working site with a hands-on pass before launch.",
-    features: [
-      "Custom design, not a template",
-      "SEO and meta set up properly",
-      "Works on phones, tablets, and desktop",
-      "CMS so you can edit without us"
-    ]
+    title: "New websites",
+    from: "\xA3395",
+    description: "Custom-designed websites planned around the business, built to load fast and rank on Google, and easy for the owner to update.",
+    features: ["Custom design, never a template", "Edit it yourself afterwards", "Google-ready from day one", "Working contact forms"]
   },
   {
-    title: "Redesign & SEO Optimisation",
-    description: "Audit and fix slow, dated, or under-performing sites. Speed, layout, and accessibility improvements aimed at the things that cost traffic and conversions.",
-    features: [
-      "Core Web Vitals and page speed",
-      "UX clean-up where it matters",
-      "WCAG accessibility pass",
-      "Analytics and event tracking"
-    ]
+    title: "Website redesigns",
+    from: "\xA3395",
+    description: "Rebuilds of dated, slow or under-performing sites, with content migrated and redirects set up so existing Google rankings are kept.",
+    features: ["Free review of the current site", "Content moved over", "Redirects to protect rankings", "Faster, clearer, more enquiries"]
   },
   {
-    title: "E-commerce, Portals & Web Apps",
-    description: "Client portals, booking systems, retail storefronts, and internal dashboards. Built as full apps, not glued-together plugins, with full ownership handed over.",
-    features: [
-      "Full apps, not glued-together plugins",
-      "Logins, roles, and user areas",
-      "Stripe, calendars, CRM integrations",
-      "Cloud hosting set up for you"
-    ]
+    title: "Custom software",
+    from: "\xA31,495",
+    description: "Booking systems, online shops, client portals, directories, review platforms, dashboards and internal tools built around how the business works.",
+    features: ["Logins, roles and secure data", "Card payments and bookings", "Integrations with existing tools", "No per-user platform fees"]
   }
 ];
 var get_services_default = defineTool({
   name: "get_services",
   title: "Get services",
-  description: "List the web design, SEO, and web application services offered by Web Solutions.",
+  description: "List the website, redesign and custom software services offered by Piran's Web Co.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => ({
@@ -52,89 +40,146 @@ var get_services_default = defineTool({
 });
 
 // src/lib/mcp/tools/get-pricing.ts
-import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.22.0";
+import { defineTool as defineTool2 } from "npm:@lovable.dev/mcp-js@0.22.2";
+
+// src/config/site.ts
 var tiers = [
   {
-    name: "Basic",
-    startingPriceGBP: 300,
-    description: "A single page, built to convert. Good for freelancers, product launches, or a small business that does not need a full site yet.",
+    id: "starter",
+    name: "Starter",
+    price: 395,
+    summary: "A sharp one-page website that tells people what you do and gets them in touch.",
+    bestFor: "Sole traders, new businesses, single services",
+    timeline: "Live in about 1 week",
     features: [
-      "Custom design, professionally developed",
-      "Works on phones and laptops",
-      "SEO and meta tags set up",
-      "Contact form that actually sends",
-      "Pre-launch QA pass",
-      "14 days of support after go-live"
+      "Custom one-page design \u2014 no templates",
+      "Looks right on phones, tablets and laptops",
+      "Contact form straight to your inbox",
+      "Google Business Profile set up or tidied",
+      "Search-ready titles, descriptions and speed",
+      "30 days of support after launch"
     ]
   },
   {
-    name: "Pro",
-    startingPriceGBP: 500,
-    description: "A full website for businesses that need more than one page. Structure, a CMS, and the basics that let you keep editing without us.",
-    features: [
-      "Everything in Basic",
-      "Up to 5 pages",
-      "Full SEO and analytics setup",
-      "CMS so you can edit copy",
-      "Page speed and Core Web Vitals",
-      "Blog or news section",
-      "30 days of priority support"
-    ]
-  },
-  {
-    name: "Expert",
-    startingPriceGBP: 1e3,
-    description: "Bigger builds with real depth: 3D scenes, client portals, or a proper e-commerce store. Made to handle traffic and grow as you do.",
+    id: "business",
+    name: "Business",
+    price: 795,
+    summary: "A full website you can update yourself, built to be found on Google.",
+    bestFor: "Established small businesses and services",
+    timeline: "Live in about 2 weeks",
     popular: true,
     features: [
-      "Everything in Pro",
-      "3D scenes or full portal app",
-      "E-commerce store and checkout",
-      "Custom logic, workflows, roles",
-      "Database and user management",
-      "Stripe, CRM, and other APIs",
-      "Cloud hosting and deployment",
-      "90 days of dedicated support"
+      "Everything in Starter",
+      "Up to 6 pages",
+      "Edit text, photos and posts yourself",
+      "Blog or news section",
+      "Page-by-page SEO and Google Analytics",
+      "Content moved over from your old site",
+      "60 days of support after launch"
     ]
   },
   {
-    name: "Full Brand",
-    startingPriceGBP: 2e3,
-    description: "Brand identity built at the same time as the platform. Logo, type, palette, voice, and how all of it shows up across every page of the Expert build.",
+    id: "commerce",
+    name: "Shop & Booking",
+    price: 1495,
+    summary: "Take payments, bookings or orders online \u2014 without paying monthly platform fees.",
+    bestFor: "Shops, classes, clinics, venues, activity providers",
+    timeline: "Live in about 3 weeks",
     features: [
-      "Everything in Expert",
-      "Logo system and identity",
-      "Type, colour, and motion rules",
-      "Brand voice and messaging guide",
-      "Social and marketing asset kit",
-      "6 months of ongoing support"
+      "Everything in Business",
+      "Online shop or booking calendar",
+      "Card payments via Stripe",
+      "Customer accounts and email confirmations",
+      "Up to 12 pages",
+      "90 days of support after launch"
+    ]
+  },
+  {
+    id: "software",
+    name: "Custom Software",
+    price: 2500,
+    from: true,
+    summary: "Bespoke web apps: portals, directories, dashboards and internal tools.",
+    bestFor: "Businesses that have outgrown spreadsheets and plug-ins",
+    timeline: "Scoped together, quoted in writing",
+    features: [
+      "Logins, user roles and secure data",
+      "Client portals, directories, review platforms",
+      "Admin dashboards and reporting",
+      "Integrations: Stripe, email, calendars, CRMs",
+      "Hosting, backups and monitoring set up",
+      "6 months of support after launch"
     ]
   }
 ];
+var carePlans = [
+  {
+    name: "Care",
+    price: 29,
+    features: ["Hosting and SSL certificate", "Daily backups and security updates", "Uptime monitoring", "Small fixes when something breaks"]
+  },
+  {
+    name: "Care Plus",
+    price: 69,
+    features: ["Everything in Care", "Up to 1 hour of changes every month", "Monthly traffic and enquiries report", "Priority replies \u2014 same working day"]
+  }
+];
+var addOns = [
+  { name: "Brand starter kit", price: 450, description: "Logo, colour palette, fonts and social media graphics." },
+  { name: "Copywriting", price: 150, description: "Per page \u2014 we write it, you approve it." }
+];
+var formatGBP = (n) => `\xA3${n.toLocaleString("en-GB")}`;
+var budgetOptions = [
+  { value: "starter", label: `Starter \u2014 ${formatGBP(395)}` },
+  { value: "business", label: `Business \u2014 ${formatGBP(795)}` },
+  { value: "commerce", label: `Shop & Booking \u2014 ${formatGBP(1495)}` },
+  { value: "software", label: `Custom Software \u2014 from ${formatGBP(2500)}` },
+  { value: "unsure", label: "Not sure yet" }
+];
+
+// src/lib/mcp/tools/get-pricing.ts
 var get_pricing_default = defineTool2({
   name: "get_pricing",
-  title: "Get pricing tiers",
-  description: "List Web Solutions' pricing tiers with starting prices in GBP. Prices are starting points; final quotes depend on scope.",
+  title: "Get pricing",
+  description: "List Piran's Web Co. packages with fixed prices in GBP, plus optional monthly care plans and add-ons. Every project gets a written fixed quote before work starts.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: () => ({
-    content: [{ type: "text", text: JSON.stringify(tiers, null, 2) }],
-    structuredContent: { tiers, currency: "GBP" }
-  })
+  handler: () => {
+    const data = {
+      currency: "GBP",
+      packages: tiers.map((t) => ({
+        name: t.name,
+        priceGBP: t.price,
+        priceIsStartingPoint: Boolean(t.from),
+        summary: t.summary,
+        bestFor: t.bestFor,
+        timeline: t.timeline,
+        features: t.features,
+        mostPopular: Boolean(t.popular)
+      })),
+      carePlansMonthly: carePlans.map((c) => ({ name: c.name, priceGBPPerMonth: c.price, features: c.features })),
+      addOns: addOns.map((a) => ({ name: a.name, priceGBP: a.price, description: a.description })),
+      paymentTerms: "50% deposit to book, 50% at launch."
+    };
+    return {
+      content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
+      structuredContent: data
+    };
+  }
 });
 
 // src/lib/mcp/tools/get-process.ts
-import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.22.0";
+import { defineTool as defineTool3 } from "npm:@lovable.dev/mcp-js@0.22.2";
 var steps = [
-  { step: 1, name: "Discovery", description: "Understand your business, goals, and audience." },
-  { step: 2, name: "Design", description: "Draft directions and refine the visual system with you." },
-  { step: 3, name: "Build", description: "Implement the site with clean code, SEO, and accessibility." },
-  { step: 4, name: "Launch & Support", description: "Ship the site and support you after go-live." }
+  { step: 1, name: "Free 15-minute call", description: "Talk through the business and what is needed; get honest advice." },
+  { step: 2, name: "Fixed quote & plan", description: "Written scope, fixed price and launch date within one working day. 50% deposit books the slot." },
+  { step: 3, name: "Design & build", description: "Design shared early for feedback, then built with regular previews. Usually 1\u20133 weeks." },
+  { step: 4, name: "Launch & look after", description: "Tested on real devices, launched, connected to Google, with support included after launch." }
 ];
 var get_process_default = defineTool3({
   name: "get_process",
   title: "Get delivery process",
-  description: "Return the 4-step delivery process Web Solutions uses for every project.",
+  description: "Return the 4-step process Piran's Web Co. uses for every project.",
   inputSchema: {},
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: () => ({
@@ -144,17 +189,17 @@ var get_process_default = defineTool3({
 });
 
 // src/lib/mcp/tools/submit-contact-enquiry.ts
-import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@0.22.0";
+import { defineTool as defineTool4 } from "npm:@lovable.dev/mcp-js@0.22.2";
 import { z } from "npm:zod@^4.4.3";
 var submit_contact_enquiry_default = defineTool4({
   name: "submit_contact_enquiry",
   title: "Submit contact enquiry",
-  description: "Send a project enquiry to Web Solutions. The team responds within 24 hours with a quote and starting plan.",
+  description: "Send a project enquiry to Piran's Web Co. Replies come within one working day with advice, a fixed price and a launch date.",
   inputSchema: {
     name: z.string().trim().min(1).max(100).describe("Full name of the person enquiring."),
     email: z.string().trim().email().max(255).describe("Reply-to email address."),
     industry: z.string().trim().max(100).optional().describe("Industry or type of business."),
-    budget: z.enum(["300plus", "500plus", "1000plus", "2000plus"]).optional().describe("Budget tier: 300plus (\xA3300+ Basic), 500plus (\xA3500+ Pro), 1000plus (\xA31,000+ Expert), 2000plus (\xA32,000+ Full Brand)."),
+    budget: z.enum(["Starter \u2014 \xA3395", "Business \u2014 \xA3795", "Shop & Booking \u2014 \xA31,495", "Custom Software \u2014 from \xA32,500", "Not sure yet"]).optional().describe("Package the enquirer is interested in."),
     message: z.string().trim().max(1e3).optional().describe("What you are building, timelines, and anything else that helps us quote.")
   },
   annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
@@ -189,7 +234,7 @@ var submit_contact_enquiry_default = defineTool4({
         content: [
           {
             type: "text",
-            text: `Enquiry submitted for ${input.name} <${input.email}>. The team will respond within 24 hours.`
+            text: `Enquiry submitted for ${input.name} <${input.email}>. Expect a reply within one working day.`
           }
         ],
         structuredContent: { ok: true }
@@ -205,13 +250,13 @@ var submit_contact_enquiry_default = defineTool4({
 
 // src/lib/mcp/index.ts
 var mcp_default = defineMcp({
-  name: "ai-web-solution-mcp",
-  title: "Web Solutions",
-  version: "0.1.0",
-  instructions: "Public MCP server for Web Solutions (aiwebsolution.co.uk). Use `get_services`, `get_pricing`, and `get_process` to describe what the web design studio offers, and `submit_contact_enquiry` to send a project enquiry that the team will respond to within 24 hours.",
+  name: "pirans-web-co-mcp",
+  title: "Piran's Web Co.",
+  version: "0.2.0",
+  instructions: "Public MCP server for Piran's Web Co., a UK studio that designs new websites, redesigns existing ones and builds custom software for small businesses. Use `get_services`, `get_pricing`, and `get_process` to describe what the studio offers, and `submit_contact_enquiry` to send a project enquiry, which gets a reply within one working day.",
   tools: [get_services_default, get_pricing_default, get_process_default, submit_contact_enquiry_default]
 });
 
 // lovable-mcp-supabase-entry.ts
-import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@0.22.0/stacks/supabase";
+import { createSupabaseHandler } from "npm:@lovable.dev/mcp-js@0.22.2/stacks/supabase";
 Deno.serve(createSupabaseHandler(mcp_default, { functionName: "mcp" }));

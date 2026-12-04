@@ -5,15 +5,15 @@ export default defineTool({
   name: "submit_contact_enquiry",
   title: "Submit contact enquiry",
   description:
-    "Send a project enquiry to Web Solutions. The team responds within 24 hours with a quote and starting plan.",
+    "Send a project enquiry to Piran's Web Co. Replies come within one working day with advice, a fixed price and a launch date.",
   inputSchema: {
     name: z.string().trim().min(1).max(100).describe("Full name of the person enquiring."),
     email: z.string().trim().email().max(255).describe("Reply-to email address."),
     industry: z.string().trim().max(100).optional().describe("Industry or type of business."),
     budget: z
-      .enum(["300plus", "500plus", "1000plus", "2000plus"])
+      .enum(["Starter — £395", "Business — £795", "Shop & Booking — £1,495", "Custom Software — from £2,500", "Not sure yet"])
       .optional()
-      .describe("Budget tier: 300plus (£300+ Basic), 500plus (£500+ Pro), 1000plus (£1,000+ Expert), 2000plus (£2,000+ Full Brand)."),
+      .describe("Package the enquirer is interested in."),
     message: z
       .string()
       .trim()
@@ -53,7 +53,7 @@ export default defineTool({
         content: [
           {
             type: "text",
-            text: `Enquiry submitted for ${input.name} <${input.email}>. The team will respond within 24 hours.`,
+            text: `Enquiry submitted for ${input.name} <${input.email}>. Expect a reply within one working day.`,
           },
         ],
         structuredContent: { ok: true },

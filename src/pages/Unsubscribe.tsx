@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import { site } from '@/config/site';
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string;
 const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string;
@@ -49,13 +50,13 @@ export default function Unsubscribe() {
   return (
     <main className="min-h-screen flex items-center justify-center px-4 bg-background">
       <Helmet>
-        <title>Unsubscribe — Web Solutions</title>
-        <meta name="description" content="Unsubscribe from Web Solutions emails." />
+        <title>{`Unsubscribe — ${site.name}`}</title>
+        <meta name="description" content={`Unsubscribe from ${site.name} emails.`} />
         <meta name="robots" content="noindex, nofollow" />
-        <link rel="canonical" href="https://aiwebsolution.lovable.app/unsubscribe" />
-        <meta property="og:title" content="Unsubscribe — Web Solutions" />
-        <meta property="og:description" content="Unsubscribe from Web Solutions emails." />
-        <meta property="og:url" content="https://aiwebsolution.lovable.app/unsubscribe" />
+        <link rel="canonical" href={`${site.url}/unsubscribe`} />
+        <meta property="og:title" content={`Unsubscribe — ${site.name}`} />
+        <meta property="og:description" content={`Unsubscribe from ${site.name} emails.`} />
+        <meta property="og:url" content={`${site.url}/unsubscribe`} />
       </Helmet>
       <div className="glass rounded-2xl p-8 max-w-md w-full border border-border/50 text-center">
         <h1 className="text-2xl font-bold mb-3 text-foreground">Unsubscribe</h1>

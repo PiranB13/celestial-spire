@@ -1,105 +1,61 @@
-import { Helmet } from "react-helmet-async";
-import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
-import TrustBar from "@/components/TrustBar";
-import ServicesSection from "@/components/ServicesSection";
-import ProcessSection from "@/components/ProcessSection";
-import PortfolioSection from "@/components/PortfolioSection";
-import PricingSection from "@/components/PricingSection";
-import FAQSection from "@/components/FAQSection";
-import ContactSection from "@/components/ContactSection";
-import Footer from "@/components/Footer";
+import { Helmet } from 'react-helmet-async';
+import Navbar from '@/components/Navbar';
+import HeroSection from '@/components/HeroSection';
+import TrustBar from '@/components/TrustBar';
+import ServicesSection from '@/components/ServicesSection';
+import ProcessSection from '@/components/ProcessSection';
+import PortfolioSection from '@/components/PortfolioSection';
+import PricingSection from '@/components/PricingSection';
+import FAQSection from '@/components/FAQSection';
+import ContactSection from '@/components/ContactSection';
+import Footer from '@/components/Footer';
+import { site, tiers } from '@/config/site';
+import { faqs } from '@/config/faqs';
+
+const pageUrl = `${site.url}/`;
+const title = `${site.name} — Websites, Redesigns & Custom Software for UK Businesses`;
+const description =
+  'New websites, redesigns and custom software — booking systems, online shops and client portals — for UK small businesses. Fixed prices from £395, most sites live in 1–3 weeks.';
 
 const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "How long does it take to build a website?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Basic (one page) usually takes 3 to 5 working days. Pro (up to 5 pages) is around 1 to 2 weeks. Expert builds with 3D, portals, or e-commerce typically run 2 to 3 weeks depending on scope. Full Brand adds about a week on top. Average lead time across all projects is around 11 days.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How much does a website cost?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Basic starts at £300, Pro at £500, Expert at £1,000, and Full Brand at £2,000. Whatever we agree is the price; there are no surprise invoices at the end.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How do you deliver so fast?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "A clear brief, an organised schedule, and focused design and development keep your project moving. We agree the scope up front, share progress regularly, and thoroughly test your website before launch.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What is included in the price?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Every package includes custom design, responsive layout, SEO setup, contact form, a QA pass, and post-launch support. Pro adds a CMS and analytics. Expert adds 3D, portals, or e-commerce. Full Brand adds full identity work.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Do you offer ongoing support after launch?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. Basic gets 14 days, Pro gets 30, Expert gets 90, Full Brand gets 6 months. After that you can put us on a maintenance retainer or take everything in-house.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can you redesign my existing website?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. We audit your current site for speed, layout, and accessibility, then fix the parts that are hurting it. If you need to move to a different platform we handle the migration too.",
-      },
-    },
-  ],
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
 };
 
-const serviceSchemas = [
-  { name: "Basic", price: "300", description: "Single-page website, custom design, responsive, SEO setup." },
-  { name: "Pro", price: "500", description: "Multi-page website (up to 5 pages) with CMS and analytics." },
-  { name: "Expert", price: "1000", description: "Advanced build with 3D, portals, or e-commerce." },
-  { name: "Full Brand", price: "2000", description: "Full identity work plus an Expert-tier website." },
-].map((s) => ({
-  "@context": "https://schema.org",
-  "@type": "Service",
-  name: s.name,
-  description: s.description,
-  provider: { "@type": "Organization", name: "Web Solutions" },
-  offers: { "@type": "Offer", price: s.price, priceCurrency: "GBP" },
+const serviceSchemas = tiers.map((t) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `${t.name} — ${site.name}`,
+  description: t.summary,
+  provider: { '@id': `${site.url}/#organization` },
+  areaServed: 'GB',
+  offers: { '@type': 'Offer', price: String(t.price), priceCurrency: 'GBP' },
 }));
 
 const Index = () => {
   return (
     <div className="min-h-dvh bg-background text-foreground overflow-x-clip">
       <Helmet>
-        <title>Web Solutions — Expert Web Design & Development, Delivered in Days</title>
-        <meta
-          name="description"
-          content="Professional web design and development for UK small businesses. Custom websites, redesigns, e-commerce and portals — starting prices from £300, average delivery in 11 days."
-        />
-        <link rel="canonical" href="https://aiwebsolution.lovable.app/" />
-        <meta property="og:title" content="Web Solutions — Expert Web Design & Development, Delivered in Days" />
-        <meta
-          property="og:description"
-          content="Custom websites, redesigns, e-commerce and portals for UK small businesses. Starting prices from £300, average delivery in 11 days."
-        />
-        <meta property="og:url" content="https://aiwebsolution.lovable.app/" />
+        <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={pageUrl} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={pageUrl} />
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Web Solutions" />
+        <meta property="og:site_name" content={site.name} />
+        <meta property="og:image" content={`${site.url}/og-image.png`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Web Solutions — Expert Web Design & Development, Delivered in Days" />
-        <meta name="twitter:description" content="Custom websites, redesigns, e-commerce and portals for UK small businesses. Starting prices from £300, average delivery in 11 days." />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={`${site.url}/og-image.png`} />
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         {serviceSchemas.map((s, i) => (
           <script key={i} type="application/ld+json">{JSON.stringify(s)}</script>
@@ -110,8 +66,8 @@ const Index = () => {
         <HeroSection />
         <TrustBar />
         <ServicesSection />
-        <ProcessSection />
         <PortfolioSection />
+        <ProcessSection />
         <PricingSection />
         <FAQSection />
         <ContactSection />

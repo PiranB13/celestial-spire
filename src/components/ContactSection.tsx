@@ -1,27 +1,30 @@
-import { Send, Mail, Phone, Loader2, Check } from 'lucide-react';
+import { ArrowRight, Mail, Phone, Loader2, CheckCircle2, CalendarDays } from 'lucide-react';
 import { useState } from 'react';
 import { z } from 'zod';
-import { RevealItem, StaggerContainer } from './ScrollReveal';
-import SectionHeading from './SectionHeading';
+import { RevealItem } from './ScrollReveal';
 import { toast } from '@/hooks/use-toast';
+import { site, budgetOptions } from '@/config/site';
 
+// Field names match the send-contact-email function — keep them in sync.
 const contactSchema = z.object({
-  name: z.string().trim().min(1, 'Name is required').max(100),
-  email: z.string().trim().email('Invalid email').max(255),
+  name: z.string().trim().min(1, 'Please add your name').max(100),
+  email: z.string().trim().email('Please check your email address').max(255),
   industry: z.string().trim().max(100).optional(),
   budget: z.string().trim().max(50).optional(),
   message: z.string().trim().max(1000).optional(),
 });
 
 const inputClasses =
-  'w-full px-4 py-3 rounded-lg bg-secondary/50 border border-border/60 text-foreground text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/30 transition-all';
+  'w-full px-4 py-3.5 rounded-xl bg-primary-foreground/[0.06] border border-primary-foreground/15 text-primary-foreground text-[15px] placeholder:text-primary-foreground/40 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition-all';
 
-const labelClasses = 'block text-xs font-mono-tech text-muted-foreground mb-2 uppercase tracking-wider';
+const labelClasses = 'block text-sm font-medium text-primary-foreground/80 mb-2';
+
+const emptyForm = { name: '', email: '', industry: '', budget: '', message: '' };
 
 export default function ContactSection() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [form, setForm] = useState({ name: '', email: '', industry: '', budget: '', message: '' });
+  const [form, setForm] = useState(emptyForm);
 
   const update = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -35,173 +38,133 @@ export default function ContactSection() {
     }
     setSubmitting(true);
     try {
+      const budgetLabel = budgetOptions.find((o) => o.value === parsed.data.budget)?.label ?? parsed.data.budget;
       // Loaded on demand so the Supabase client stays out of the main bundle
       const { supabase } = await import('@/integrations/supabase/client');
-      const { error } = await supabase.functions.invoke('send-contact-email', { body: parsed.data });
+      const { error } = await supabase.functions.invoke('send-contact-email', { body: { ...parsed.data, budget: budgetLabel || undefined } });
       if (error) throw error;
       setSubmitted(true);
-      setForm({ name: '', email: '', industry: '', budget: '', message: '' });
-      setTimeout(() => setSubmitted(false), 4000);
+      setForm(emptyForm);
     } catch (err) {
       console.error(err);
-      toast({ title: 'Could not send', description: 'Please try again or email us directly.', variant: 'destructive' });
+      toast({ title: 'That didn’t send', description: `Please try again, or call ${site.phone.display}.`, variant: 'destructive' });
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="relative py-20 lg:py-28">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,hsl(var(--primary)/0.05),transparent_50%)]" aria-hidden="true" />
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="Contact"
-          title={<span id="contact-heading">Get a free <span className="text-gradient">web design quote</span></span>}
-          description="Tell us what you are building. We will get back to you within 24 hours with a quote and a starting plan."
-        />
+    <section id="contact" aria-labelledby="contact-heading" className="relative py-24 lg:py-32 bg-ink text-primary-foreground overflow-hidden">
+      <div className="absolute -top-40 -right-40 w-[520px] h-[520px] rounded-full bg-accent/20 blur-[120px] pointer-events-none" aria-hidden="true" />
+      <div className="relative container-site grid lg:grid-cols-[1fr_1.15fr] gap-12 lg:gap-20">
+        <RevealItem>
+          <div className="lg:sticky lg:top-28">
+            <p className="eyebrow !text-primary-foreground/60">Get a quote</p>
+            <h2 id="contact-heading" className="text-[2.4rem] leading-[1.03] sm:text-5xl lg:text-[3.8rem] font-semibold mt-5 mb-6">
+              Let’s build something <span className="text-serif-accent text-accent">you’re proud of.</span>
+            </h2>
+            <p className="text-lg text-primary-foreground/70 leading-relaxed max-w-md">
+              Tell us a bit about your business. You’ll get a reply within one working day with honest advice,
+              a fixed price and a launch date. No obligation, no hard sell.
+            </p>
 
-        <div className="grid lg:grid-cols-5 gap-8 lg:gap-12">
-          <RevealItem direction="left" className="lg:col-span-3">
-            <form onSubmit={handleSubmit} className="glass rounded-2xl p-8">
-              <div className="grid sm:grid-cols-2 gap-4 mb-4">
+            <ul className="mt-10 space-y-3">
+              <li>
+                <a href={`tel:${site.phone.href}`} className="group inline-flex items-center gap-4 text-lg hover:text-accent transition-colors">
+                  <span className="w-11 h-11 rounded-full border border-primary-foreground/20 flex items-center justify-center group-hover:border-accent transition-colors">
+                    <Phone className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  {site.phone.display}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${site.email}`} className="group inline-flex items-center gap-4 text-lg hover:text-accent transition-colors">
+                  <span className="w-11 h-11 rounded-full border border-primary-foreground/20 flex items-center justify-center group-hover:border-accent transition-colors">
+                    <Mail className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  Email us
+                </a>
+              </li>
+              {site.bookingUrl && (
+                <li>
+                  <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-4 text-lg hover:text-accent transition-colors">
+                    <span className="w-11 h-11 rounded-full border border-primary-foreground/20 flex items-center justify-center group-hover:border-accent transition-colors">
+                      <CalendarDays className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                    Book a 15-minute call
+                  </a>
+                </li>
+              )}
+            </ul>
+          </div>
+        </RevealItem>
+
+        <RevealItem>
+          {submitted ? (
+            <div className="rounded-3xl border border-primary-foreground/15 bg-primary-foreground/[0.04] p-8 lg:p-10 text-center" role="status">
+              <CheckCircle2 className="w-12 h-12 text-accent mx-auto mb-5" aria-hidden="true" />
+              <h3 className="text-2xl font-semibold mb-3">Thanks — that’s with us.</h3>
+              <p className="text-primary-foreground/70 max-w-sm mx-auto">
+                You’ll hear back within one working day. If it’s urgent, call {site.phone.display}.
+              </p>
+              {site.bookingUrl && (
+                <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn-accent mt-8">
+                  Skip the wait — book a call now <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              )}
+              <button type="button" onClick={() => setSubmitted(false)} className="block mx-auto mt-6 text-sm text-primary-foreground/60 underline underline-offset-4 hover:text-primary-foreground">
+                Send another message
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="rounded-3xl border border-primary-foreground/15 bg-primary-foreground/[0.04] p-6 sm:p-8 lg:p-10" noValidate>
+              <div className="grid sm:grid-cols-2 gap-5 mb-5">
                 <div>
-                  <label htmlFor="contact-name" className={labelClasses}>Name</label>
-                  <input
-                    id="contact-name"
-                    name="name"
-                    type="text"
-                    autoComplete="name"
-                    required
-                    value={form.name}
-                    onChange={update('name')}
-                    maxLength={100}
-                    className={inputClasses}
-                    placeholder="Your name"
-                  />
+                  <label htmlFor="contact-name" className={labelClasses}>Your name</label>
+                  <input id="contact-name" name="name" type="text" autoComplete="name" required value={form.name} onChange={update('name')} maxLength={100} className={inputClasses} placeholder="Jane Smith" />
                 </div>
                 <div>
                   <label htmlFor="contact-email" className={labelClasses}>Email</label>
-                  <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    required
-                    value={form.email}
-                    onChange={update('email')}
-                    maxLength={255}
-                    className={inputClasses}
-                    placeholder="you@company.com"
-                  />
+                  <input id="contact-email" name="email" type="email" autoComplete="email" required value={form.email} onChange={update('email')} maxLength={255} className={inputClasses} placeholder="jane@yourbusiness.co.uk" />
                 </div>
               </div>
-              <div className="mb-4">
-                <label htmlFor="contact-industry" className={labelClasses}>Industry</label>
-                <input
-                  id="contact-industry"
-                  name="industry"
-                  type="text"
-                  value={form.industry}
-                  onChange={update('industry')}
-                  maxLength={100}
-                  className={inputClasses}
-                  placeholder="e.g. Retail, Hospitality, SaaS..."
-                />
-              </div>
-              <div className="mb-4">
-                <label htmlFor="contact-budget" className={labelClasses}>Budget range</label>
-                <select
-                  id="contact-budget"
-                  name="budget"
-                  value={form.budget}
-                  onChange={update('budget')}
-                  className={`${inputClasses} appearance-none`}
-                >
-                  <option value="">Select a range</option>
-                  <option value="300plus">£300+ (Basic)</option>
-                  <option value="500plus">£500+ (Pro)</option>
-                  <option value="1000plus">£1,000+ (Expert)</option>
-                  <option value="2000plus">£2,000+ (Full Brand)</option>
-                </select>
-              </div>
-              <div className="mb-6">
-                <label htmlFor="contact-message" className={labelClasses}>
-                  Project details <span className="text-muted-foreground/60 normal-case font-normal">(optional)</span>
+              <div className="mb-5">
+                <label htmlFor="contact-industry" className={labelClasses}>
+                  Business name or current website <span className="text-primary-foreground/45 font-normal">(optional)</span>
                 </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  rows={3}
-                  value={form.message}
-                  onChange={update('message')}
-                  maxLength={1000}
-                  className={`${inputClasses} resize-none`}
-                  placeholder="Briefly describe your goals and any specific requirements..."
-                />
+                <input id="contact-industry" name="industry" type="text" autoComplete="organization" value={form.industry} onChange={update('industry')} maxLength={100} className={inputClasses} placeholder="e.g. Smith’s Bakery or smithsbakery.co.uk" />
               </div>
-              <button
-                type="submit"
-                disabled={submitting || submitted}
-                className="w-full py-4 rounded-lg bg-primary text-primary-foreground font-semibold flex items-center justify-center gap-2 hover:bg-primary/90 transition-colors duration-300 glow-static disabled:opacity-70"
-              >
+              <div className="mb-5">
+                <label htmlFor="contact-budget" className={labelClasses}>What are you thinking?</label>
+                <div className="relative">
+                  <select id="contact-budget" name="budget" value={form.budget} onChange={update('budget')} className={`${inputClasses} appearance-none pr-10 [&>option]:text-foreground`}>
+                    <option value="">Choose a package (optional)</option>
+                    {budgetOptions.map((o) => (
+                      <option key={o.value} value={o.value}>{o.label}</option>
+                    ))}
+                  </select>
+                  <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-primary-foreground/50" aria-hidden="true">▾</span>
+                </div>
+              </div>
+              <div className="mb-7">
+                <label htmlFor="contact-message" className={labelClasses}>
+                  Tell us about the project <span className="text-primary-foreground/45 font-normal">(optional)</span>
+                </label>
+                <textarea id="contact-message" name="message" rows={4} value={form.message} onChange={update('message')} maxLength={1000} className={`${inputClasses} resize-none`} placeholder="What do you need, and is there a date you’re working towards?" />
+              </div>
+              <button type="submit" disabled={submitting} className="btn-accent w-full !py-4 text-[15px] disabled:opacity-70">
                 {submitting ? (
-                  <><Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> Sending...</>
-                ) : submitted ? (
-                  <><Check className="w-4 h-4" aria-hidden="true" /> Message sent!</>
+                  <><Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> Sending…</>
                 ) : (
-                  <>Get my free quote <Send className="w-4 h-4" aria-hidden="true" /></>
+                  <>Get my free quote <ArrowRight className="w-4 h-4" aria-hidden="true" /></>
                 )}
               </button>
-              <p className="text-center text-xs text-muted-foreground mt-3">
-                No commitment required · We respond within 24 hours · No spam, ever
+              <p className="text-center text-xs text-primary-foreground/50 mt-4">
+                Reply within one working day · No obligation · We never share your details
               </p>
             </form>
-          </RevealItem>
-
-          <RevealItem direction="right" className="lg:col-span-2">
-            <div className="flex flex-col gap-6">
-              <div className="glass rounded-2xl p-6">
-                <h3 className="font-semibold text-foreground mb-4">Get in touch directly</h3>
-                <div className="space-y-4">
-                  <a
-                    href="mailto:PiranBeumkes@AIWebSolution.co.uk"
-                    className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors group break-all"
-                  >
-                    <span className="w-10 h-10 shrink-0 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                      <Mail className="w-4 h-4 text-primary" aria-hidden="true" />
-                    </span>
-                    Email our team
-                  </a>
-                  <a
-                    href="tel:+447435517255"
-                    className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors group"
-                  >
-                    <span className="w-10 h-10 shrink-0 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                      <Phone className="w-4 h-4 text-primary" aria-hidden="true" />
-                    </span>
-                    07435 517255
-                  </a>
-                </div>
-              </div>
-              <div className="glass rounded-2xl p-6">
-                <h3 className="font-semibold text-foreground mb-2">Quick turnaround</h3>
-                <p className="text-sm text-muted-foreground mb-4">
-                  We reply within 24 hours with a quote and what we would do first. No pressure to sign anything.
-                </p>
-                <p className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-primary animate-pulse" aria-hidden="true" />
-                  <span className="text-xs font-mono-tech text-primary">Currently accepting new projects</span>
-                </p>
-              </div>
-              <div className="glass rounded-2xl p-6">
-                <h3 className="font-semibold text-foreground mb-2">Free consultation</h3>
-                <p className="text-sm text-muted-foreground">
-                  Every project starts with a free 30-minute call. No sales pitch, just straight answers about what you actually need.
-                </p>
-              </div>
-            </div>
-          </RevealItem>
-        </div>
+          )}
+        </RevealItem>
       </div>
     </section>
   );

@@ -5,20 +5,29 @@ interface SectionHeadingProps {
   eyebrow: string;
   title: ReactNode;
   description?: ReactNode;
+  align?: 'left' | 'center';
+  inverted?: boolean;
 }
 
-export default function SectionHeading({ eyebrow, title, description }: SectionHeadingProps) {
+export default function SectionHeading({ eyebrow, title, description, align = 'center', inverted = false }: SectionHeadingProps) {
+  const centered = align === 'center';
   return (
-    <StaggerContainer className="text-center mb-14">
+    <StaggerContainer className={`mb-14 lg:mb-16 ${centered ? 'text-center' : 'max-w-3xl'}`}>
       <RevealItem>
-        <p className="font-mono-tech text-xs text-primary tracking-widest uppercase">{eyebrow}</p>
+        <p className={`eyebrow ${inverted ? '!text-primary-foreground/60' : ''}`}>{eyebrow}</p>
       </RevealItem>
       <RevealItem>
-        <h2 className="text-3xl lg:text-5xl font-bold mt-4 mb-4">{title}</h2>
+        <h2 className="text-[2.2rem] leading-[1.05] sm:text-5xl lg:text-[3.6rem] font-semibold mt-5 mb-5">{title}</h2>
       </RevealItem>
       {description && (
         <RevealItem>
-          <p className="text-muted-foreground max-w-2xl mx-auto text-base lg:text-lg">{description}</p>
+          <p
+            className={`text-lg leading-relaxed ${centered ? 'max-w-2xl mx-auto' : 'max-w-2xl'} ${
+              inverted ? 'text-primary-foreground/70' : 'text-muted-foreground'
+            }`}
+          >
+            {description}
+          </p>
         </RevealItem>
       )}
     </StaggerContainer>

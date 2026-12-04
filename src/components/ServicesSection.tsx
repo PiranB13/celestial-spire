@@ -1,59 +1,90 @@
-import { Globe, Zap, Code2 } from 'lucide-react';
+import { ArrowUpRight, LayoutTemplate, RefreshCcw, Boxes } from 'lucide-react';
 import { StaggerContainer, RevealItem } from './ScrollReveal';
 import SectionHeading from './SectionHeading';
 
 const services = [
   {
-    icon: Globe,
-    title: 'Website Design & Creation',
-    description: 'Start to finish. We research your market and brand, draft a few directions, and build it out as a real working site. Everything gets a hands-on pass before launch so it looks like your business, not a template.',
-    features: ['Custom design, not a template', 'SEO and meta set up properly', 'Works on phones, tablets, and desktop', 'CMS so you can edit without us'],
+    icon: LayoutTemplate,
+    number: '01',
+    title: 'New websites',
+    description:
+      'Starting from scratch? We plan the pages, write or polish the words, design it around your business and build it to load fast and rank on Google.',
+    features: ['Custom design — never a template', 'Edit it yourself afterwards', 'Google-ready from day one', 'Contact forms that actually arrive'],
+    from: 'From £395',
   },
   {
-    icon: Zap,
-    title: 'Redesign & SEO Optimisation',
-    description: "Your site loads slow, looks dated, or isn't pulling visitors in. We audit speed, layout, and accessibility, then fix the things that are actually costing you traffic and conversions.",
-    features: ['Core Web Vitals and page speed', 'UX clean-up where it matters', 'WCAG accessibility pass', 'Analytics and event tracking'],
+    icon: RefreshCcw,
+    number: '02',
+    title: 'Website redesigns',
+    description:
+      'Site looking dated, slow, or not bringing in enquiries? We rebuild it properly, move your content across and keep your Google rankings intact.',
+    features: ['Free review of your current site', 'Content and pages moved over', 'Redirects so you keep your rankings', 'Faster, clearer, more enquiries'],
+    from: 'From £395',
   },
   {
-    icon: Code2,
-    title: 'E-commerce, Portals & Web Apps',
-    description: 'Need more than a static site? Client portals, booking systems, retail storefronts, internal dashboards. Built fast, with solid code, and you keep full ownership when we hand over.',
-    features: ['Full apps, not glued-together plugins', 'Logins, roles, and user areas', 'Stripe, calendars, CRM integrations', 'Cloud hosting set up for you'],
+    icon: Boxes,
+    number: '03',
+    title: 'Custom software',
+    description:
+      'When off-the-shelf tools don’t fit: booking systems, online shops, client portals, directories and dashboards — built around how you actually work.',
+    features: ['Logins, roles and secure data', 'Card payments and bookings', 'Connects to the tools you use', 'No per-user platform fees'],
+    from: 'From £1,495',
   },
 ];
 
+const sectors = ['Education & SEN', 'Health & wellbeing', 'Sport & clubs', 'Trades & local services', 'Charities & community', 'Shops & hospitality'];
+
 export default function ServicesSection() {
   return (
-    <section id="services" aria-labelledby="services-heading" className="relative py-20 lg:py-28">
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="services" aria-labelledby="services-heading" className="relative py-24 lg:py-32">
+      <div className="container-site">
         <SectionHeading
-          eyebrow="Services"
-          title={<span id="services-heading">Web design &amp; development <span className="text-gradient">services</span></span>}
-          description="Custom websites designed around your business, with attention to detail, reliable development, and support from start to finish."
+          eyebrow="What we do"
+          title={<span id="services-heading">Three things, <span className="text-serif-accent">done really well.</span></span>}
+          description="Whether you need your first website, a better one, or software that takes admin off your plate — it’s designed, built and supported by the same person."
+          align="left"
         />
 
-        <StaggerContainer className="grid md:grid-cols-3 gap-6 lg:gap-8">
-          {services.map((service) => (
-            <RevealItem key={service.title} direction="up" className="h-full">
-              <article className="group relative glass card-hover rounded-2xl p-8 h-full">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
-                  <service.icon className="w-6 h-6 text-primary" aria-hidden="true" />
+        <StaggerContainer className="grid md:grid-cols-3 gap-5">
+          {services.map((s) => (
+            <RevealItem key={s.title} className="h-full">
+              <article className="group glass card-hover rounded-3xl p-7 lg:p-8 h-full flex flex-col">
+                <div className="flex items-center justify-between mb-10">
+                  <span className="w-12 h-12 rounded-2xl bg-secondary flex items-center justify-center">
+                    <s.icon className="w-5 h-5 text-foreground" aria-hidden="true" />
+                  </span>
+                  <span className="text-sm font-medium text-muted-foreground tabular-nums">{s.number}</span>
                 </div>
-                <h3 className="text-xl font-semibold mb-3 text-foreground">{service.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed mb-6">{service.description}</p>
-                <ul className="space-y-2.5">
-                  {service.features.map((f) => (
-                    <li key={f} className="flex items-center gap-2.5 text-sm text-muted-foreground">
-                      <span className="w-1 h-1 rounded-full bg-primary shrink-0" aria-hidden="true" />
+                <h3 className="text-2xl font-semibold mb-3">{s.title}</h3>
+                <p className="text-muted-foreground leading-relaxed mb-6">{s.description}</p>
+                <ul className="space-y-2.5 mb-8">
+                  {s.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2.5 text-sm text-foreground/80">
+                      <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
                       {f}
                     </li>
                   ))}
                 </ul>
+                <div className="mt-auto pt-6 border-t border-border flex items-center justify-between">
+                  <span className="text-sm font-semibold">{s.from}</span>
+                  <a href="#pricing" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors">
+                    See pricing <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    <span className="sr-only"> for {s.title.toLowerCase()}</span>
+                  </a>
+                </div>
               </article>
             </RevealItem>
           ))}
         </StaggerContainer>
+
+        <div className="mt-12 flex flex-col sm:flex-row sm:items-center gap-4">
+          <p className="text-sm text-muted-foreground shrink-0">Sectors we know well:</p>
+          <ul className="flex flex-wrap gap-2 list-none">
+            {sectors.map((s) => (
+              <li key={s} className="px-3.5 py-1.5 rounded-full border border-border bg-card text-sm text-foreground/80">{s}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
